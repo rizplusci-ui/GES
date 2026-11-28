@@ -1,0 +1,14 @@
+[build]
+  publish = "frontend"
+
+[[redirects]]
+  from = "/api/*"
+  to = "https://climat-agriculture-civ.onrender.com/api/:splat"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/assets/*"
+  to = "https://climat-agriculture-civ.onrender.com/assets/:splat"
+  status = 200
+  force = true
