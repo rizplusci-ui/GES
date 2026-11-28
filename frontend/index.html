@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#073b36">
+<title>GES-Tracker | Côte d'Ivoire</title>
+<link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+<link rel="icon" href="assets/LOGO.png" type="image/png">
+<link rel="stylesheet" href="css/style.css?v=1.2.4">
+</head>
+<body>
+<a class="skip-link" href="#contenu">Aller au contenu</a>
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar">
+    <a class="brand" href="#" aria-label="GES-Tracker, accueil" data-view-link="overview">
+      <img class="brand-logo" src="assets/LOGO.png" alt="GES-Tracker — Mesurer, analyser, agir pour un climat durable">
+    </a>
+    <div class="partner-logos" aria-label="Institutions partenaires">
+      <img src="assets/ci-emblem.webp" alt="Emblème de la Côte d'Ivoire">
+      <img src="assets/curat.webp" alt="Logo du CURAT">
+      <img src="assets/ufhb.webp" alt="Logo de l'UFHB">
+    </div>
+    <div class="nav-caption">ESPACE DE TRAVAIL</div>
+    <nav class="main-nav" aria-label="Navigation principale">
+      <button class="nav-link active" type="button" data-view-link="overview"><span class="nav-icon">◫</span>Vue d'ensemble</button>
+      <button class="nav-link" type="button" data-view-link="map"><span class="nav-icon">⌖</span>Émissions des GES</button>
+      <button class="nav-link" type="button" data-view-link="vulnerability"><span class="nav-icon">◉</span>Indicateurs agroclimatiques</button>
+      <button class="nav-link" type="button" data-view-link="analysis"><span class="nav-icon">▥</span>Analyses & classement</button>
+      <button class="nav-link" type="button" data-view-link="methods"><span class="nav-icon">≡</span>Méthodologie</button>
+      <button class="nav-link" type="button" data-view-link="about"><span class="nav-icon">ⓘ</span>À propos & sources</button>
+    </nav>
+    <div class="sidebar-spacer"></div>
+    <div class="sidebar-note">
+      <span class="live-dot"></span>
+      <div><b>Observatoire territorial</b><small>Indicateurs agroclimatiques</small></div>
+    </div>
+    <div class="sidebar-credits">Équipe de recherche<br>KONAN · LIADE · GNANZA · NESMONE</div>
+  </aside>
+
+  <div class="workspace">
+    <header class="topbar">
+      <button id="btnPanel" class="mobile-menu" type="button" aria-label="Ouvrir le menu" aria-controls="sidebar" aria-expanded="false">☰</button>
+      <div class="breadcrumb"><span>Observatoire</span><i>/</i><b id="pageCrumb">Vue d'ensemble</b></div>
+      <div class="topbar-right">
+        <span class="status-pill"><span class="live-dot"></span><span id="statut" role="status" aria-live="polite">Initialisation...</span></span>
+        <button id="btnExportSummary" class="button button-outline" type="button" title="Télécharger les indicateurs en CSV">↓ <span>Exporter CSV</span></button>
+      </div>
+    </header>
+
+    <section class="filterbar" aria-label="Filtres globaux">
+      <div class="filter-title"><span class="filter-glyph">⌖</span><span>ZONE & PÉRIODE</span></div>
+      <label class="filter-item"><span>Région</span><select id="selAdm1"><option>Côte d'Ivoire (national)</option></select></label>
+      <label class="filter-item"><span>Département</span><select id="selAdm2" disabled><option>Toute la région</option></select></label>
+      <label class="filter-item"><span>Sous-préfecture</span><select id="selAdm3" disabled><option>Tout le département</option></select></label>
+      <label class="filter-item filter-year"><span>Année</span><select id="selFin"></select></label>
+      <label class="filter-item filter-gas"><span>Indicateur</span><select id="selGaz">
+        <option value="tous">Tous les gaz</option><option value="ch4">CH4 · Méthane</option>
+        <option value="n2o">N2O · Protoxyde d'azote</option><option value="co2">CO2 · Déforestation</option>
+      </select></label>
+      <label class="filter-item filter-mode"><span>Période</span><select id="selMode">
+        <option value="single">Année sélectionnée</option><option value="cumul">Cumul de période</option>
+      </select></label>
+      <label class="filter-item filter-start"><span>Début</span><select id="selDeb"></select></label>
+      <p id="noteSP" class="sr-only" hidden>Sous-préfectures ADM3 : limites publiques geoBoundaries 2021 activées automatiquement.</p>
+    </section>
+
+    <main class="content" id="contenu" tabindex="-1">
+      <section class="view active" id="view-overview" aria-labelledby="overviewTitle">
+        <div class="page-heading">
+          <div>
+            <div class="eyebrow"><span class="eyebrow-line"></span>OBSERVATOIRE CLIMATIQUE TERRITORIAL</div>
+            <h1 id="overviewTitle">Climat, agriculture & émissions</h1>
+            <p class="page-lead">Suivre les émissions agricoles et les pressions sur les territoires pour éclairer l'action climatique en Côte d'Ivoire.</p>
+          </div>
+          <div class="heading-context"><span class="context-icon">◷</span><span><small>ZONE ANALYSÉE</small><b id="zoneLabel">Côte d'Ivoire</b></span></div>
+        </div>
+
+        <div class="metric-grid">
+          <article class="metric-card metric-total"><div class="metric-top"><span>EMPREINTE CLIMATIQUE</span><span class="metric-icon">☼</span></div><div id="boxTot" class="metric-value-block"></div><div class="metric-foot">Équivalent CO2 · PRG AR5</div></article>
+          <article class="metric-card metric-ch4"><div class="metric-top"><span>MÉTHANE · CH4</span><span class="metric-icon">♨</span></div><div id="boxCH4" class="metric-value-block"></div><div class="metric-foot">Élevage, riziculture & feux</div></article>
+          <article class="metric-card metric-n2o"><div class="metric-top"><span>PROTOXYDE D'AZOTE · N2O</span><span class="metric-icon">◌</span></div><div id="boxN2O" class="metric-value-block"></div><div class="metric-foot">Sols agricoles & azote</div></article>
+          <article class="metric-card metric-co2"><div class="metric-top"><span>DÉFORESTATION · CO2</span><span class="metric-icon">♧</span></div><div id="boxCO2" class="metric-value-block"></div><div class="metric-foot">Perte forestière & biomasse</div></article>
+        </div>
+        <details class="detail-drawer">
+          <summary>Voir les composantes et la qualité des données <span>＋</span></summary>
+          <div class="detail-grid"><div id="detailCH4"></div><div id="detailN2O"></div><div id="detailCO2"></div></div>
+        </details>
+
+        <div class="overview-grid">
+          <article class="panel panel-chart">
+            <div class="panel-heading"><div><div class="eyebrow">ÉVOLUTION TEMPORELLE</div><h2>Trajectoire des émissions</h2></div><span class="unit-tag">2000–2024</span></div>
+            <p class="panel-intro">Comparer les tendances annuelles par gaz et repérer les périodes de hausse.</p>
+            <div id="charts"></div>
+            <p class="data-note">Séries partielles : le CH4 du riz et des feux n'est estimé qu'à partir de 2017 et le CH4 atmosphérique (Sentinel-5P) à partir de 2019. Les tendances avant ces années ne sont pas comparables.</p>
+          </article>
+          <article class="panel decision-panel">
+            <div class="panel-heading"><div><div class="eyebrow">LECTURE TERRITORIALE</div><h2>Points d'attention</h2></div><span class="decision-mark">✳</span></div>
+            <p class="panel-intro">Éléments d'aide à la décision issus des indicateurs de la zone sélectionnée.</p>
+            <div id="boxDiag" class="bloc"></div>
+            <div class="caution"><b>À interpréter avec précaution</b><span>Les estimations sont indicatives. Elles ne remplacent pas une mesure de terrain ni une expertise locale.</span></div>
+            <button type="button" class="text-action" data-view-link="map">Explorer les émissions des GES <span>→</span></button>
+          </article>
+        </div>
+      </section>
+
+      <section class="view" id="view-map" aria-labelledby="mapTitle" hidden>
+        <div class="page-heading compact-heading">
+          <div><div class="eyebrow"><span class="eyebrow-line"></span>EXPLORATION GÉOSPATIALE</div><h1 id="mapTitle">Émissions des GES</h1>
+            <p class="page-lead">Visualiser les pressions climatiques, comparer les territoires et inspecter un point de la carte.</p></div>
+          <div class="map-actions"><button id="btnPrintMap" class="button button-dark" type="button">▣ <span>Imprimer / PDF</span></button></div>
+        </div>
+        <div class="map-layout">
+          <article class="panel map-panel">
+            <div class="map-titlebar"><div><b id="mapZoneLabel">Côte d'Ivoire</b><span> · <span id="mapYearLabel">2024</span> · <span id="mapGasLabel">Tous les gaz</span></span></div><span class="map-live"><i></i> CARTOGRAPHIE ACTIVE</span></div>
+            <div id="carteZone"><div id="carte"></div></div>
+            <div class="map-caption"><span>Cliquer sur la carte pour inspecter les émissions locales</span><span>Limites : FAO GAUL 2025 · ADM3 : geoBoundaries 2021</span></div>
+          </article>
+          <aside class="map-side">
+            <article class="panel map-control-panel">
+              <div class="eyebrow">AFFICHAGE</div><h2>Paramètres de carte</h2>
+              <label class="control-label">Scénario rizicole & élevage<select id="selScen">
+                <option value="T1">GIEC Tier 1 · désagrégé</option><option value="T2prov">Tier 2 · provisoire</option>
+              </select></label>
+              <label class="toggle-row"><input type="checkbox" id="chkFeux" checked><span class="toggle-copy"><b>Inclure les feux</b><small>Émissions estimées, 10 m</small></span></label>
+              <label class="toggle-row"><input type="checkbox" id="chkFeuxMap"><span class="toggle-copy"><b>Afficher les feux</b><small>Couche cartographique détaillée</small></span></label>
+              <label class="toggle-row"><input type="checkbox" id="chkAtmo"><span class="toggle-copy"><b>CH4 atmosphérique</b><small>Sentinel-5P · environ 7 km</small></span></label>
+              <label class="toggle-row"><input type="checkbox" id="chkSharp" checked><span class="toggle-copy"><b>Affiner N2O à 10 m</b><small>À partir du zoom 10</small></span></label>
+              <label class="toggle-row"><input type="checkbox" id="chkEco"><span class="toggle-copy"><b>Mode économe</b><small>Masquer CH₄ et N₂O au chargement</small></span></label>
+            </article>
+            <article class="panel point-panel"><div class="eyebrow">ANALYSE LOCALE</div><h2>Inspection au clic</h2>
+              <p class="panel-intro">Cliquez un point pour obtenir une estimation locale des gaz sélectionnés.</p>
+              <p id="lblPointCH4" class="res">CH4 : aucun point sélectionné.</p><p id="lblLocal" class="res">N2O : aucune zone sélectionnée.</p>
+            </article>
+            <article class="export-note gis-export"><span>↗</span><div>
+              <b>Exporter les données SIG</b>
+              <label class="control-label">Unités à exporter<select id="selExportLevel">
+                <option value="adm1">Régions (ADM1)</option><option value="adm2" selected>Départements (ADM2)</option><option value="adm3">Sous-préfectures (ADM3)</option>
+              </select></label>
+              <div class="gis-buttons"><button id="btnExportGeoJSON" class="button button-outline" type="button">GeoJSON</button><button id="btnExportSHP" class="button button-outline" type="button">Shapefile (.zip)</button></div>
+              <small>Polygones administratifs et indicateurs de l’année affichée. CH4 d’élevage non ventilé. Les couches raster ne sont pas vectorisées.</small>
+            </div></article>
+          </aside>
+        </div>
+      </section>
+
+      <section class="view" id="view-vulnerability" aria-labelledby="vulnerabilityTitle" hidden>
+        <div class="page-heading compact-heading">
+          <div><div class="eyebrow"><span class="eyebrow-line"></span>PROXYS D'EXPOSITION AGROCLIMATIQUE</div>
+            <h1 id="vulnerabilityTitle">Indicateurs agroclimatiques des territoires</h1>
+            <p class="page-lead">Explorer les signaux climatiques et agricoles par territoire. Ces indicateurs ne constituent pas une mesure complète de vulnérabilité.</p></div>
+        </div>
+        <article class="panel vulnerability-panel">
+          <div class="vulnerability-controls">
+            <label class="control-label">Indicateur cartographié<select id="selVulnMetric">
+              <option value="stress">Stress pluviométrique agricole (proxy)</option>
+              <option value="chaleur">Chaleur de surface · composites >35 °C</option>
+              <option value="vegetation">Stress végétal · anomalie du NDVI</option>
+              <option value="eau">Récurrence de l'eau sur les cultures</option>
+              <option value="ch4">Émissions de CH₄ · méthane</option>
+              <option value="n2o">Émissions de N₂O · protoxyde d'azote</option>
+              <option value="co2">Émissions de CO₂ · déforestation</option>
+              <option value="total">Total estimé · CO₂e</option>
+            </select></label>
+            <label class="control-label">Échelle administrative<select id="selVulnLevel">
+              <option value="adm1">Régions</option><option value="adm2" selected>Départements</option><option value="adm3">Sous-préfectures</option>
+            </select></label>
+            <button id="btnVulnCalculate" type="button" class="button button-primary">Calculer la carte <span>→</span></button>
+          </div>
+          <p id="vulnDescription" class="panel-intro">Les couches climatiques et agricoles sont des indicateurs distincts, à interpréter avec leurs limites.</p>
+          <div class="vulnerability-layout">
+            <div class="panel vulnerability-map-panel"><div id="vulnerabilityMap" role="img" aria-label="Carte des indicateurs agroclimatiques et des émissions en Côte d'Ivoire"></div></div>
+            <aside class="vulnerability-side">
+              <article class="panel"><div class="eyebrow">LÉGENDE</div><div id="vulnLegend" class="vulnerability-legend">Calculez une carte pour afficher les classes.</div></article>
+              <article class="panel"><div class="eyebrow">LECTURE TERRITORIALE</div><div id="boxVuln" class="vulnerability-results">Les résultats apparaîtront ici.</div></article>
+            </aside>
+          </div>
+          <article class="panel vulnerability-report-panel">
+            <div class="panel-heading">
+              <div><div class="eyebrow">RAPPORT PRATIQUE</div><h2>Mesures de précaution</h2></div>
+              <button id="btnVulnReportDownload" type="button" class="button button-outline" disabled>↓ Télécharger le rapport</button>
+            </div>
+            <div id="vulnReportContent" class="vulnerability-report">
+              <p class="vulnerability-report-placeholder">Calculez une carte pour obtenir un rapport adapté à l'indicateur, à l'année et à l'échelle choisis.</p>
+            </div>
+          </article>
+          <div class="caution"><b>Indicateurs d'exposition, pas mesure complète de vulnérabilité</b><span>Les proxys agroclimatiques ne mesurent ni les pertes agricoles observées ni la capacité d'adaptation des populations. La température MODIS est celle de la surface, pas de l'air; le NDVI est un signal de végétation, pas une mesure de rendement; la récurrence JRC décrit l'eau historique, pas les crues ni leurs dommages. Les données complémentaires ci-dessous restent séparées par source et par échelle; elles ne forment pas un score de vulnérabilité. Pour les proxys cartographiés, les classes utilisent des seuils statistiques fixes établis sur les sous-préfectures valides de 2024 et réutilisés aux autres échelles; ce ne sont pas des seuils officiels de danger. Seules les couches d'émissions sont classées en quintiles relatifs aux unités affichées.</span></div>
+          <section class="panel context-data-panel" aria-labelledby="contextDataTitle">
+            <div class="panel-heading">
+              <div><div class="eyebrow">DONNÉES COMPLÉMENTAIRES</div><h2 id="contextDataTitle">Contexte national, enquêtes régionales et événements</h2></div>
+            </div>
+            <p class="panel-intro">Ces sources ne sont pas fusionnées avec les proxys de la carte. Les résultats DHS sont des estimations pour les régions d'enquête et ne sont pas appariés aux limites administratives de la carte.</p>
+            <p id="contextDataStatus" class="context-status" role="status" aria-live="polite">Chargement des sources complémentaires…</p>
+            <div id="contextDataContent" hidden>
+              <div class="context-grid">
+                <article class="panel context-card">
+                  <div class="eyebrow">ND-GAIN · NATIONAL</div>
+                  <h3>Capacité d'adaptation</h3>
+                  <div id="ndGainContext"></div>
+                </article>
+                <article class="panel context-card">
+                  <div class="eyebrow">PERTES AGRICOLES OBSERVÉES</div>
+                  <h3>Données locales non disponibles</h3>
+                  <p>Aucune série vérifiable de pertes agricoles par territoire n'a été trouvée dans les sources intégrées. Les événements GLIDE ci-dessous documentent des aléas et des impacts rapportés, pas des pertes de récoltes.</p>
+                  <a href="https://www.fao.org/faostat/en/#data/DI" target="_blank" rel="noopener noreferrer">Consulter FAOSTAT · Damage and Loss</a>
+                  <small>La rubrique FAOSTAT n'a pas pu être extraite depuis cet environnement; l'absence de série ici ne signifie pas que les données n'existent pas.</small>
+                </article>
+              </div>
+              <article class="panel context-card context-table-card">
+                <div class="eyebrow">DHS · ENQUÊTE 2021</div>
+                <h3>Indicateurs socio-économiques par région d'enquête</h3>
+                <div id="dhsContextTable" class="context-table-wrap"></div>
+                <small>Pourcentages issus d'estimations d'enquête; n est l'effectif non pondéré. Ces facteurs de contexte ne mesurent pas directement l'adaptation climatique et ne sont pas cartographiés.</small>
+              </article>
+              <article class="panel context-card context-events-card">
+                <div class="eyebrow">GLIDE · CC BY-IGO</div>
+                <h3>Inondations et coulées de boue documentées</h3>
+                <div id="glideEventList"></div>
+                <small>Registre d'événements rapportés. Les coordonnées du jeu original sont souvent représentatives du pays; elles ne sont donc pas utilisées comme points de dommages. Les nombres nuls ou absents ne sont pas interprétés comme une absence d'impact.</small>
+              </article>
+            </div>
+          </section>
+        </article>
+      </section>
+
+      <section class="view" id="view-analysis" aria-labelledby="analysisTitle" hidden>
+        <div class="page-heading compact-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span>COMPARAISON & PRIORISATION</div><h1 id="analysisTitle">Analyses territoriales</h1>
+          <p class="page-lead">Repérer les territoires les plus émetteurs et les intensités à surveiller.</p></div>
+          <button id="btnExportRank" class="button button-outline" type="button" disabled>↓ <span>Exporter le classement CSV</span></button></div>
+        <article class="panel ranking-panel">
+          <div class="panel-heading"><div><div class="eyebrow">CLASSEMENT DES SOUS-ZONES</div><h2>Comparer les territoires</h2></div><span class="unit-tag">t CO2e · t CO2e/km²</span></div>
+          <p class="panel-intro">CH4 du riz et des feux, N2O réparti selon les surfaces cultivées, et CO2 lié à la déforestation. L'élevage national n'est pas ventilé.</p>
+          <div class="rank-controls"><label class="control-label">Unité administrative<select id="selNiveau">
+            <option value="adm1">Régions (ADM1)</option><option value="adm2" selected>Départements (ADM2)</option><option value="adm3">Sous-préfectures (ADM3)</option>
+          </select></label><button id="btnRank" type="button" class="button button-primary">Calculer le classement <span>→</span></button></div>
+          <div id="boxRank" class="bloc rank-results"><div class="empty-state"><span>▥</span><b>Le classement apparaîtra ici</b><small>Choisissez un niveau puis lancez le calcul.</small></div></div>
+        </article>
+      </section>
+
+      <section class="view" id="view-methods" aria-labelledby="methodsTitle" hidden>
+        <div class="page-heading compact-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span>TRANSPARENCE DES ESTIMATIONS</div><h1 id="methodsTitle">Méthodes & limites</h1>
+          <p class="page-lead">Comprendre les jeux de données, les hypothèses et le périmètre des résultats présentés.</p></div></div>
+        <div class="method-grid">
+          <article class="panel method-card"><span class="method-symbol ch4-symbol">♨</span><div class="eyebrow">GAZ À EFFET DE SERRE</div><h2>Méthane · CH4</h2><p>Riz inondé estimé à partir de Sentinel-1, feux détectés avec Sentinel-2 et WorldCover, émissions d'élevage selon les facteurs GIEC Tier 1 ou Tier 2, et colonne atmosphérique Sentinel-5P.</p><span class="method-source">Sentinel-1 · Sentinel-2 · WorldCover · Sentinel-5P</span></article>
+          <article class="panel method-card"><span class="method-symbol n2o-symbol">◌</span><div class="eyebrow">GAZ À EFFET DE SERRE</div><h2>Protoxyde d'azote · N2O</h2><p>Azote synthétique FAOSTAT, facteurs GIEC 2006 Tier 1, surfaces cultivées MODIS, pluie CHIRPS et irrigation observée ou projetée. La carte répartit le total estimé selon le NDVI ; ce n'est pas une mesure pixel par pixel.</p><span class="method-source">FAOSTAT · MODIS · CHIRPS · Sentinel-2</span></article>
+          <article class="panel method-card"><span class="method-symbol co2-symbol">♧</span><div class="eyebrow">GAZ À EFFET DE SERRE</div><h2>Dioxyde de carbone · CO2</h2><p>Pertes de couvert forestier Hansen croisées avec les données de biomasse ESA CCI 2020 et les facteurs de conversion carbone en CO2. Les estimations sont des émissions brutes potentielles.</p><span class="method-source">Hansen · ESA CCI Biomass</span></article>
+          <article class="panel method-card"><span class="method-symbol zone-symbol">◉</span><div class="eyebrow">EXPOSITION AGROCLIMATIQUE · PROXY</div><h2>Stress pluviométrique agricole</h2><p>Proxy calculé comme la moyenne du déficit pluviométrique annuel (CHIRPS, normale 2001–2020) et de la part de surface agricole (MODIS), en pourcentage. Il ne couvre ni les pertes observées ni la capacité d'adaptation. La pression d'émissions est affichée séparément.</p><span class="method-source">CHIRPS · MODIS · pondération exploratoire 50/50</span></article>
+          <article class="panel method-card"><span class="method-symbol zone-symbol">⌖</span><div class="eyebrow">ÉCHELLES TERRITORIALES</div><h2>Limites administratives</h2><p>Régions et départements : FAO GAUL 2025. Sous-préfectures : limites publiques geoBoundaries ADM3 2021. Les statistiques sont agrégées à une résolution adaptée à la zone et aux données disponibles.</p><span class="method-source">FAO GAUL 2025 · geoBoundaries 2021</span></article>
+        </div>
+        <article class="panel method-notes"><div class="eyebrow">NOTES DE CALCUL & PRÉCAUTIONS</div><h2>À lire avant d'interpréter les résultats</h2><div id="notes" class="notes"></div>
+          <div class="caution"><b>Estimations indicatives</b><span>Une donnée absente peut être signalée comme partielle. Les recommandations affichées doivent être validées par des techniciens agricoles, forestiers ou climatiques connaissant le territoire.</span></div>
+        </article>
+        <div class="page-footer">Équipe de recherche · KONAN Nadre, LIADE Marc, GNANZA Henoc et SENY Kodjissou <span>Observatoire climat & agriculture · Côte d'Ivoire</span></div>
+      </section>
+      <section class="view" id="view-about" aria-labelledby="aboutTitle" hidden>
+        <div class="page-heading compact-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span>RÉFÉRENCES & TRANSPARENCE</div><h1 id="aboutTitle">À propos & sources</h1>
+          <p class="page-lead">Qui a produit cet observatoire, comment le citer, et quelle est la qualité des données utilisées.</p></div></div>
+        <div class="about-grid">
+          <article class="panel"><div class="eyebrow">ÉQUIPE</div><h2>Équipe de recherche</h2>
+            <p>KONAN Nadre · LIADE Marc · GNANZA Henoc · SENY Kodjissou.</p>
+            <p>Institutions : Centre Universitaire de Recherche et d'Application en Télédétection (CURAT) et Université Félix Houphouët-Boigny (UFHB), Abidjan.</p>
+            <p class="todo">Contact : [adresse e-mail à renseigner]</p></article>
+          <article class="panel"><div class="eyebrow">CITER CE TRAVAIL</div><h2>Référence suggérée</h2>
+            <p class="citation">KONAN N., LIADE M., GNANZA H., SENY K. (<span id="anneeCopyright">2026</span>). Climat & Agriculture, Côte d'Ivoire 2000-2024 : observatoire des émissions de gaz à effet de serre agricoles [application web]. CURAT, Abidjan.</p>
+            <p><b>Version :</b> 1.1.0 · <b>Période :</b> 2000-2024 · <b>PRG :</b> AR5, 100 ans.</p>
+            <p class="todo">Licence des données exportées : [à définir par les auteurs, par exemple CC BY 4.0]</p></article>
+          <article class="panel"><div class="eyebrow">JEUX DE DONNÉES</div><h2>Sources principales</h2>
+            <p>Sentinel-1, Sentinel-2, Sentinel-5P (Copernicus) · ESA WorldCover · Hansen Global Forest Change · ESA CCI Biomass · MODIS · CHIRPS · JRC Global Surface Water · FAOSTAT · limites FAO GAUL 2025 et geoBoundaries ADM3 2021 · méthodes GIEC (2006, 2019).</p></article>
+        </div>
+        <article class="panel"><div class="eyebrow">QUALITÉ DES DONNÉES</div><h2>Azote synthétique utilisé pour le N2O</h2>
+          <p class="panel-intro">Cette série pilote le calcul du N2O. Les valeurs d'azote marquées comme imputées ou issues d'une source externe doivent être interprétées avec prudence.</p>
+          <div class="table-scroll"><table class="data-table" id="tblSources"><caption class="sr-only">Azote synthétique par année et statut de la donnée</caption></table></div>
+          <div class="caution"><b>Incertitudes</b><span>Les estimations ne comportent pas encore d'intervalle de confiance. Les scénarios GIEC Tier 1 et Tier 2 provisoire (carte des émissions) donnent une idée de la sensibilité du CH4.</span></div>
+        </article>
+      </section>
+    </main>
+  </div>
+</div>
+<div id="printMeta" class="print-meta">
+  <div class="print-partner-logos" aria-label="Institutions partenaires">
+    <img src="assets/ci-emblem.webp" alt="Emblème de la Côte d'Ivoire">
+    <img src="assets/curat.webp" alt="Logo du CURAT">
+    <img src="assets/ufhb.webp" alt="Logo de l'UFHB">
+  </div>
+  <span>GES-Tracker · Côte d'Ivoire · <span id="printDate"></span></span>
+</div>
+<script src="vendor/leaflet/leaflet.js"></script>
+<script src="vendor/chart.umd.js"></script>
+<script src="js/app.js?v=1.2.1"></script>
+<script src="js/pro.js"></script>
+</body>
+</html>

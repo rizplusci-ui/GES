@@ -1,0 +1,49 @@
+survey_year,region,indicator,indicator_label,value_pct,precision,denominator_unweighted,survey_id,indicator_id,source_api
+2021,Abidjan,electricity_households_pct,Households with electricity,92.5,1,1316,CI2021DHS,HC_ELEC_H_ELC,The DHS Program Indicator Data API
+2021,Abidjan,improved_water_households_pct,Households using an improved water source,99,1,1316,CI2021DHS,WS_SRCE_H_IMP,The DHS Program Indicator Data API
+2021,Abidjan,women_secondary_education_pct,Women with secondary or higher education,47.1,1,1416,CI2021DHS,ED_EDUC_W_SEH,The DHS Program Indicator Data API
+2021,Bas Sassandra,electricity_households_pct,Households with electricity,62.2,1,1202,CI2021DHS,HC_ELEC_H_ELC,The DHS Program Indicator Data API
+2021,Bas Sassandra,improved_water_households_pct,Households using an improved water source,69.8,1,1202,CI2021DHS,WS_SRCE_H_IMP,The DHS Program Indicator Data API
+2021,Bas Sassandra,women_secondary_education_pct,Women with secondary or higher education,24.7,1,1177,CI2021DHS,ED_EDUC_W_SEH,The DHS Program Indicator Data API
+2021,Centre,electricity_households_pct,Households with electricity,79.4,1,1847,CI2021DHS,HC_ELEC_H_ELC,The DHS Program Indicator Data API
+2021,Centre,improved_water_households_pct,Households using an improved water source,90.3,1,1847,CI2021DHS,WS_SRCE_H_IMP,The DHS Program Indicator Data API
+2021,Centre,women_secondary_education_pct,Women with secondary or higher education,36.6,1,1825,CI2021DHS,ED_EDUC_W_SEH,The DHS Program Indicator Data API
+2021,Comoé,electricity_households_pct,Households with electricity,81.6,1,1023,CI2021DHS,HC_ELEC_H_ELC,The DHS Program Indicator Data API
+2021,Comoé,improved_water_households_pct,Households using an improved water source,83.6,1,1023,CI2021DHS,WS_SRCE_H_IMP,The DHS Program Indicator Data API
+2021,Comoé,women_secondary_education_pct,Women with secondary or higher education,33.8,1,848,CI2021DHS,ED_EDUC_W_SEH,The DHS Program Indicator Data API
+2021,Denguélé,electricity_households_pct,Households with electricity,76.8,1,893,CI2021DHS,HC_ELEC_H_ELC,The DHS Program Indicator Data API
+2021,Denguélé,improved_water_households_pct,Households using an improved water source,89.5,1,893,CI2021DHS,WS_SRCE_H_IMP,The DHS Program Indicator Data API
+2021,Denguélé,women_secondary_education_pct,Women with secondary or higher education,15.1,1,1095,CI2021DHS,ED_EDUC_W_SEH,The DHS Program Indicator Data API
+2021,Goh-Djiboua,electricity_households_pct,Households with electricity,81.2,1,1095,CI2021DHS,HC_ELEC_H_ELC,The DHS Program Indicator Data API
+2021,Goh-Djiboua,improved_water_households_pct,Households using an improved water source,79.7,1,1095,CI2021DHS,WS_SRCE_H_IMP,The DHS Program Indicator Data API
+2021,Goh-Djiboua,women_secondary_education_pct,Women with secondary or higher education,30.8,1,982,CI2021DHS,ED_EDUC_W_SEH,The DHS Program Indicator Data API
+2021,Lacs,electricity_households_pct,Households with electricity,75.8,1,968,CI2021DHS,HC_ELEC_H_ELC,The DHS Program Indicator Data API
+2021,Lacs,improved_water_households_pct,Households using an improved water source,88,1,968,CI2021DHS,WS_SRCE_H_IMP,The DHS Program Indicator Data API
+2021,Lacs,women_secondary_education_pct,Women with secondary or higher education,34.2,1,958,CI2021DHS,ED_EDUC_W_SEH,The DHS Program Indicator Data API
+2021,Lagunes,electricity_households_pct,Households with electricity,72.6,1,1076,CI2021DHS,HC_ELEC_H_ELC,The DHS Program Indicator Data API
+2021,Lagunes,improved_water_households_pct,Households using an improved water source,80.6,1,1076,CI2021DHS,WS_SRCE_H_IMP,The DHS Program Indicator Data API
+2021,Lagunes,women_secondary_education_pct,Women with secondary or higher education,30.6,1,1025,CI2021DHS,ED_EDUC_W_SEH,The DHS Program Indicator Data API
+2021,Montagnes,electricity_households_pct,Households with electricity,57.1,1,1226,CI2021DHS,HC_ELEC_H_ELC,The DHS Program Indicator Data API
+2021,Montagnes,improved_water_households_pct,Households using an improved water source,63.7,1,1226,CI2021DHS,WS_SRCE_H_IMP,The DHS Program Indicator Data API
+2021,Montagnes,women_secondary_education_pct,Women with secondary or higher education,22,1,1184,CI2021DHS,ED_EDUC_W_SEH,The DHS Program Indicator Data API
+2021,Nord-Ouest,electricity_households_pct,Households with electricity,54.1,1,1805,CI2021DHS,HC_ELEC_H_ELC,The DHS Program Indicator Data API
+2021,Nord-Ouest,improved_water_households_pct,Households using an improved water source,78.1,1,1805,CI2021DHS,WS_SRCE_H_IMP,The DHS Program Indicator Data API
+2021,Nord-Ouest,women_secondary_education_pct,Women with secondary or higher education,13.5,1,2132,CI2021DHS,ED_EDUC_W_SEH,The DHS Program Indicator Data API
+2021,Sassandra-Marahoué,electricity_households_pct,Households with electricity,56.9,1,1126,CI2021DHS,HC_ELEC_H_ELC,The DHS Program Indicator Data API
+2021,Sassandra-Marahoué,improved_water_households_pct,Households using an improved water source,79,1,1126,CI2021DHS,WS_SRCE_H_IMP,The DHS Program Indicator Data API
+2021,Sassandra-Marahoué,women_secondary_education_pct,Women with secondary or higher education,24.2,1,1340,CI2021DHS,ED_EDUC_W_SEH,The DHS Program Indicator Data API
+2021,Savanes,electricity_households_pct,Households with electricity,60.8,1,1059,CI2021DHS,HC_ELEC_H_ELC,The DHS Program Indicator Data API
+2021,Savanes,improved_water_households_pct,Households using an improved water source,87.9,1,1059,CI2021DHS,WS_SRCE_H_IMP,The DHS Program Indicator Data API
+2021,Savanes,women_secondary_education_pct,Women with secondary or higher education,20.7,1,1076,CI2021DHS,ED_EDUC_W_SEH,The DHS Program Indicator Data API
+2021,Vallée du Bandama,electricity_households_pct,Households with electricity,76.3,1,1018,CI2021DHS,HC_ELEC_H_ELC,The DHS Program Indicator Data API
+2021,Vallée du Bandama,improved_water_households_pct,Households using an improved water source,95,1,1018,CI2021DHS,WS_SRCE_H_IMP,The DHS Program Indicator Data API
+2021,Vallée du Bandama,women_secondary_education_pct,Women with secondary or higher education,34,1,1002,CI2021DHS,ED_EDUC_W_SEH,The DHS Program Indicator Data API
+2021,Woroba,electricity_households_pct,Households with electricity,47.4,1,912,CI2021DHS,HC_ELEC_H_ELC,The DHS Program Indicator Data API
+2021,Woroba,improved_water_households_pct,Households using an improved water source,74.7,1,912,CI2021DHS,WS_SRCE_H_IMP,The DHS Program Indicator Data API
+2021,Woroba,women_secondary_education_pct,Women with secondary or higher education,13,1,1037,CI2021DHS,ED_EDUC_W_SEH,The DHS Program Indicator Data API
+2021,Yamoussoukro,electricity_households_pct,Households with electricity,89.5,1,879,CI2021DHS,HC_ELEC_H_ELC,The DHS Program Indicator Data API
+2021,Yamoussoukro,improved_water_households_pct,Households using an improved water source,97.1,1,879,CI2021DHS,WS_SRCE_H_IMP,The DHS Program Indicator Data API
+2021,Yamoussoukro,women_secondary_education_pct,Women with secondary or higher education,43.2,1,867,CI2021DHS,ED_EDUC_W_SEH,The DHS Program Indicator Data API
+2021,Zanzan,electricity_households_pct,Households with electricity,60.6,1,973,CI2021DHS,HC_ELEC_H_ELC,The DHS Program Indicator Data API
+2021,Zanzan,improved_water_households_pct,Households using an improved water source,87.3,1,973,CI2021DHS,WS_SRCE_H_IMP,The DHS Program Indicator Data API
+2021,Zanzan,women_secondary_education_pct,Women with secondary or higher education,19.5,1,870,CI2021DHS,ED_EDUC_W_SEH,The DHS Program Indicator Data API

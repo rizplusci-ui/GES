@@ -1,0 +1,7 @@
+Identité de l'application :
+  LOGO.png       -> logo et nom GES-Tracker, affichés dans la barre latérale et comme favicon
+
+Logos institutionnels utilisés dans la barre latérale et l'en-tête imprimé :
+  ci-emblem.webp -> emblème de la Côte d'Ivoire
+  curat.webp     -> logo du CURAT
+  ufhb.webp      -> logo de l'UFHB

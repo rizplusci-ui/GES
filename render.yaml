@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: climat-agriculture-civ
+    runtime: docker
+    healthCheckPath: /api/health
+    envVars:
+      - key: GEE_PROJECT
+        sync: false
+      - key: GEE_SERVICE_ACCOUNT_KEY
+        value: /etc/secrets/gee-key.json   # fichier secret Render (jamais sur GitHub)

@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+cache/
+.env
+*.json.key
+gee-key*.json
+*service-account*.json
+.venv/
+donnees/*.pdf
+donnees/*.zip
